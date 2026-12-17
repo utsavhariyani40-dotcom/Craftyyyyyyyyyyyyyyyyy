@@ -1,0 +1,6 @@
+{
+  "name": "Crafty",
+  "description": "Crafty personal text-only AI chat assistant (Hariyani Utsav) with animated Iron Man HUD and admin-protected custom Q&A rules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

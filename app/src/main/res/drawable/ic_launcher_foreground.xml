@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer Helmet Cranium & Jaw Silhouette (NO circle) -->
+    <path
+        android:pathData="M54,22 C63,22 70,26 73,34 L76,46 L77,58 L73,69 L64,81 L58,84 L50,84 L44,81 L35,69 L31,58 L32,46 L35,34 C38,26 45,22 54,22 Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#00E5FF"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="54"
+                android:startY="22"
+                android:endX="54"
+                android:endY="84"
+                android:type="linear">
+                <item android:color="#15354C" android:offset="0.0" />
+                <item android:color="#0A1E2E" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Left & Right Ear Armor Pods -->
+    <path
+        android:fillColor="#0D283B"
+        android:pathData="M32,45 L29,48 L29,61 L33,66 L35,58 Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#00E5FF"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#0D283B"
+        android:pathData="M76,45 L79,48 L79,61 L75,66 L73,58 Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#00E5FF"
+        android:strokeLineJoin="round" />
+
+    <!-- Sculpted Inner Faceplate -->
+    <path
+        android:pathData="M45,24 L47,36 L44,41 L36,44 L36,56 L42,67 L46,71 L47,77 L61,77 L62,71 L66,67 L72,56 L72,44 L64,41 L61,36 L63,24 C60,23 57,22.5 54,22.5 C51,22.5 48,23 45,24 Z"
+        android:strokeWidth="1.4"
+        android:strokeColor="#66F0FF"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="54"
+                android:startY="23"
+                android:endX="54"
+                android:endY="77"
+                android:type="linear">
+                <item android:color="#1D4B69" android:offset="0.0" />
+                <item android:color="#102C40" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Forehead Crest & Brow Ridge -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M47,36 L61,36 M36,47 L46,50 L54,51 L62,50 L72,47"
+        android:strokeWidth="1.5"
+        android:strokeColor="#00E5FF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Cheekbone Contour & Nose Bridge -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M36,56 L46,61 L48,68 L60,68 L62,61 L72,56"
+        android:strokeWidth="1.2"
+        android:strokeColor="#66F0FF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Mouth Slit & Chin Detail -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M46,72 L62,72 M48,79 L60,79"
+        android:strokeWidth="1.4"
+        android:strokeColor="#00E5FF"
+        android:strokeLineCap="round" />
+
+    <!-- Eye Socket Shadows -->
+    <path
+        android:fillColor="#050D15"
+        android:pathData="M37,49 L49,52 L48,57 L38,54 Z" />
+    <path
+        android:fillColor="#050D15"
+        android:pathData="M71,49 L59,52 L60,57 L70,54 Z" />
+
+    <!-- Glowing Red Iron Man Eyes (Outer Crimson Glow) -->
+    <path
+        android:fillColor="#FF1E2D"
+        android:pathData="M38,50 L48.5,52.5 L47.5,56.2 L39,53.8 Z"
+        android:strokeWidth="0.9"
+        android:strokeColor="#FF6B78" />
+    <path
+        android:fillColor="#FF1E2D"
+        android:pathData="M70,50 L59.5,52.5 L60.5,56.2 L69,53.8 Z"
+        android:strokeWidth="0.9"
+        android:strokeColor="#FF6B78" />
+
+    <!-- Hot Inner Red-White Eye Core -->
+    <path
+        android:fillColor="#FF9AA4"
+        android:pathData="M40.5,51.6 L47,53.3 L46.5,54.8 L40.8,53.1 Z" />
+    <path
+        android:fillColor="#FF9AA4"
+        android:pathData="M67.5,51.6 L61,53.3 L61.5,54.8 L67.2,53.1 Z" />
+</vector>
