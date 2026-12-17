@@ -22,7 +22,7 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Install Android SDK 36.1 & accept licenses
+      - name: Install Android SDK 36 & 36.1
         run: |
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
@@ -34,7 +34,7 @@ jobs:
           fi
           chmod +x "$SDKMANAGER" || true
           yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
-          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-36.1" "build-tools;36.0.0"
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
 
       - name: Prepare debug keystore
         run: |
@@ -54,7 +54,24 @@ jobs:
       - name: Build Debug APK
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleDebug --no-daemon --no-configuration-cache --stacktrace
+          set -o pipefail
+          if ! ./gradlew :app:assembleDebug \
+            --no-daemon \
+            --no-configuration-cache \
+            --console=plain \
+            -Dorg.gradle.jvmargs="-Xmx2560m -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" \
+            -Dorg.gradle.workers.max=2 2>&1 | tee gradle-build.log; then
+            SUMMARY=$(grep -E "^(e: |FAILURE:|What went wrong:|> .*)" gradle-build.log | tail -n 12 | tr '\n' ' ')
+            echo "::error::Gradle build failed: ${SUMMARY}"
+            exit 1
+          fi
+
+      - name: Upload Build Log on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-build-log
+          path: gradle-build.log
 
       - name: Upload Crafty APK
         uses: actions/upload-artifact@v4
